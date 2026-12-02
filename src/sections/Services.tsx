@@ -10,7 +10,9 @@ import {
     TrendingUp, 
     GraduationCap, 
     CheckCircle2, 
-    ExternalLink 
+    ExternalLink,
+    Linkedin,
+    Instagram
 } from 'lucide-react';
 import { toneStyle } from '../lib/palette';
 
@@ -155,18 +157,41 @@ export function Services() {
                             </div>
                         </div>
 
-                        {/* Right Side: Bold, Highly Visible Visit Button */}
-                        <div className="shrink-0">
+                        {/* Right Side: Visit Button + Company Socials */}
+                        <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
                             <a
                                 href="https://codeblazatechnology.in/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 px-7 py-3.5 text-xs font-bold uppercase tracking-wide text-white shadow-xl shadow-sky-500/30 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-sky-500/50 active:scale-95 sm:text-sm"
+                                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#22c55e] via-[#15803d] to-[#003b82] px-7 py-3.5 text-xs font-bold uppercase tracking-wide text-white shadow-xl shadow-[#16a34a]/30 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-[#22c55e]/45 active:scale-95 sm:text-sm"
                             >
                                 <span className="relative z-10">Visit Code Blaza Technology</span>
                                 <ExternalLink className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                 <div className="absolute inset-0 -z-0 bg-gradient-to-r from-white/0 via-white/25 to-white/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                             </a>
+
+                            <div className="flex items-center gap-2.5">
+                                <a
+                                    href="https://www.linkedin.com/company/code-blaza-technology-25/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Code Blaza Technology LinkedIn"
+                                    title="Code Blaza Technology on LinkedIn"
+                                    className="grid h-11 w-11 place-items-center rounded-full border border-[#0A66C2] bg-[#0A66C2] text-white shadow-lg shadow-[#0A66C2]/35 transition-all duration-300 hover:scale-110 hover:bg-[#004182] hover:shadow-[0_0_20px_rgba(10,102,194,0.75)] active:scale-95"
+                                >
+                                    <Linkedin className="h-5 w-5 text-white" />
+                                </a>
+                                <a
+                                    href="https://www.instagram.com/code_blaza_technology?igsh=eHp5dmoxZGRzcDFj"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Code Blaza Technology Instagram"
+                                    title="Code Blaza Technology on Instagram"
+                                    className="grid h-11 w-11 place-items-center rounded-full border border-pink-400/50 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-lg shadow-pink-500/35 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(220,39,67,0.75)] active:scale-95"
+                                >
+                                    <Instagram className="h-5 w-5 text-white" />
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </motion.div>

@@ -38,7 +38,7 @@ export function Hero() {
             <div className="pointer-events-none absolute inset-0 -z-10">
                 <div
                     className="absolute left-1/2 top-[-10%] h-[46rem] w-[46rem] -translate-x-1/2 rounded-full blur-[150px] opacity-45"
-                    style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.22), transparent 70%)' }}
+                    style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%)' }}
                 />
             </div>
 
@@ -49,25 +49,25 @@ export function Hero() {
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative flex min-h-[calc(100svh-4.5rem)] lg:min-h-[92vh] lg:max-h-[940px] xl:min-h-[95vh] xl:max-h-[1000px] flex-col justify-between overflow-hidden rounded-[24px] border border-sky-400/20 shadow-[0_25px_80px_-20px_rgba(0,140,255,0.4)] sm:rounded-[36px] lg:rounded-[44px]"
+                    className="relative flex min-h-[calc(100svh-4.5rem)] lg:min-h-[92vh] lg:max-h-[940px] xl:min-h-[95vh] xl:max-h-[1000px] flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-400/20 shadow-[0_25px_80px_-20px_rgba(16,185,129,0.35)] sm:rounded-[36px] lg:rounded-[44px]"
                     style={{
-                        backgroundColor: '#01040a',
+                        backgroundColor: '#010a06',
                         backgroundImage: `
-                            linear-gradient(to right, rgba(1, 4, 10, 0.98) 0%, rgba(1, 4, 10, 0.88) 32%, rgba(1, 6, 18, 0.45) 54%, transparent 72%),
-                            radial-gradient(ellipse 75% 65% at 88% 28%, rgba(0, 180, 255, 0.85) 0%, rgba(2, 132, 199, 0.55) 28%, rgba(3, 75, 160, 0.28) 55%, transparent 75%),
-                            linear-gradient(220deg, rgba(0, 195, 255, 0.5) 0%, rgba(14, 165, 233, 0.25) 28%, transparent 58%),
-                            linear-gradient(115deg, #01040a 0%, #020817 36%, #03183d 60%, #06326e 82%, #08489c 100%)
+                            linear-gradient(to right, rgba(1, 10, 6, 0.98) 0%, rgba(1, 10, 6, 0.88) 32%, rgba(2, 16, 10, 0.45) 54%, transparent 72%),
+                            radial-gradient(ellipse 75% 65% at 88% 28%, rgba(16, 185, 129, 0.8) 0%, rgba(5, 150, 105, 0.55) 28%, rgba(4, 120, 87, 0.28) 55%, transparent 75%),
+                            linear-gradient(220deg, rgba(52, 211, 153, 0.42) 0%, rgba(16, 185, 129, 0.22) 28%, transparent 58%),
+                            linear-gradient(115deg, #010a06 0%, #02140c 36%, #033521 60%, #065f3d 82%, #058a58 100%)
                         `,
                     }}
                 >
                     {/* Ambient spotlight beam directly behind person */}
                     <div
                         className="pointer-events-none absolute -right-10 top-1/3 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full blur-[110px] opacity-90"
-                        style={{ background: 'radial-gradient(circle, rgba(0, 185, 255, 0.6) 0%, rgba(14, 165, 233, 0.35) 38%, rgba(37, 99, 235, 0.15) 62%, transparent 75%)' }}
+                        style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.58) 0%, rgba(5, 150, 105, 0.35) 38%, rgba(4, 120, 87, 0.15) 62%, transparent 75%)' }}
                     />
                     <div
                         className="pointer-events-none absolute left-[-8%] top-[-15%] h-[30rem] w-[30rem] rounded-full blur-[130px] opacity-20"
-                        style={{ background: 'radial-gradient(circle, rgba(56, 189, 248, 0.3), transparent 70%)' }}
+                        style={{ background: 'radial-gradient(circle, rgba(52, 211, 153, 0.3), transparent 70%)' }}
                     />
 
                     <div className="relative z-10 grid h-full flex-1 grid-cols-1 items-stretch lg:grid-cols-[1.12fr_0.88fr] xl:grid-cols-[1.16fr_0.84fr]">
@@ -81,13 +81,13 @@ export function Hero() {
                                     transition={{ duration: 0.55, delay: 0.15 }}
                                     className="flex items-center"
                                 >
-                                    <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-full border border-sky-400/35 bg-gradient-to-r from-sky-500/15 via-blue-500/10 to-sky-500/15 px-3.5 py-1.5 shadow-[0_0_20px_rgba(56,189,248,0.2)] backdrop-blur-md">
+                                    <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-full border border-emerald-400/35 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-500/15 px-3.5 py-1.5 shadow-[0_0_20px_rgba(16,185,129,0.2)] backdrop-blur-md">
                                         <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse" />
                                         <span className="font-mono text-xs font-bold tracking-[0.2em] text-white uppercase sm:text-sm">
                                             PRABU R
                                         </span>
                                         <span className="h-3 w-px bg-white/20 hidden sm:inline-block" />
-                                        <span className="font-mono text-[0.6875rem] font-semibold tracking-wider text-sky-300 uppercase sm:text-xs">
+                                        <span className="font-mono text-[0.6875rem] font-semibold tracking-wider text-emerald-300 uppercase sm:text-xs">
                                             CEO, Code Blaza Technology &bull; Full Stack Developer
                                         </span>
                                     </div>
@@ -101,7 +101,7 @@ export function Hero() {
                                     className="mt-4 font-display text-[clamp(2.1rem,3.6vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white sm:mt-5"
                                 >
                                     Building Technology.<br />
-                                    <span className="text-sky-400">Leading Innovation.</span>
+                                    <span className="text-emerald-400">Leading Innovation.</span>
                                 </motion.h1>
 
                                 {/* Description */}
@@ -132,7 +132,7 @@ export function Hero() {
                                     {/* About My Journey */}
                                     <a
                                         href="#journey"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-5 py-3 text-xs font-medium text-sky-200 transition-all duration-300 hover:scale-[1.02] hover:border-sky-400/60 hover:bg-sky-500/20 sm:px-6 sm:py-3.5 sm:text-[0.875rem]"
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-5 py-3 text-xs font-medium text-emerald-200 transition-all duration-300 hover:scale-[1.02] hover:border-emerald-400/60 hover:bg-emerald-500/20 sm:px-6 sm:py-3.5 sm:text-[0.875rem]"
                                     >
                                         <span>About My Journey</span>
                                     </a>
@@ -184,14 +184,14 @@ export function Hero() {
                                         className="pointer-events-none absolute inset-[-150%] gpu"
                                         style={{
                                             background:
-                                                'conic-gradient(from 0deg, transparent 0deg, transparent 65deg, #00d4ff 90deg, #10b981 115deg, transparent 140deg, transparent 360deg)',
+                                                'conic-gradient(from 0deg, transparent 0deg, transparent 65deg, #34d399 90deg, #10b981 115deg, transparent 140deg, transparent 360deg)',
                                         }}
                                         animate={{ rotate: 360 }}
                                         transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
                                     />
 
                                     {/* Stats Card Inner Surface */}
-                                    <div className="relative z-10 grid h-full w-full grid-cols-4 divide-x divide-white/12 rounded-[calc(1rem-1.5px)] border border-white/10 bg-[#05142b]/85 px-3 py-5 backdrop-blur-xl sm:rounded-[calc(1.5rem-1.5px)] sm:px-6 sm:py-6">
+                                    <div className="relative z-10 grid h-full w-full grid-cols-4 divide-x divide-white/12 rounded-[calc(1rem-1.5px)] border border-white/10 bg-[#041f14]/85 px-3 py-5 backdrop-blur-xl sm:rounded-[calc(1.5rem-1.5px)] sm:px-6 sm:py-6">
                                         {stats.map((s) => (
                                             <div key={s.label} className="px-1 text-center first:pl-0.5 last:pr-0.5 sm:px-3">
                                                 <dd className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-3xl">
@@ -246,7 +246,7 @@ export function Hero() {
             >
                 <a
                     href="#about"
-                    className="group flex flex-col items-center gap-1 text-slate-400 transition-colors duration-300 hover:text-sky-400"
+                    className="group flex flex-col items-center gap-1 text-slate-400 transition-colors duration-300 hover:text-emerald-400"
                 >
                     <span className="text-[0.625rem] uppercase tracking-[0.24em]">Scroll</span>
                     <ChevronDown className="h-3.5 w-3.5 animate-bounce opacity-70" />

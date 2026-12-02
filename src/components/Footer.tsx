@@ -15,7 +15,7 @@ const quickLinks = [
 ];
 
 const socials = [
-    { name: 'GitHub', href: 'https://github.com/praburofficial', icon: Github, hoverColor: 'hover:border-sky-400 hover:text-white hover:bg-sky-500/20', color: 'text-slate-300' },
+    { name: 'GitHub', href: 'https://github.com/praburofficial', icon: Github, hoverColor: 'hover:border-emerald-400 hover:text-white hover:bg-emerald-500/20', color: 'text-slate-300' },
     { name: 'LinkedIn', href: 'https://www.linkedin.com/in/prabu-r12092005', icon: Linkedin, hoverColor: 'hover:border-sky-400 hover:text-white hover:bg-sky-500/20', color: 'text-sky-400' },
     { name: 'Email', href: 'mailto:prabur2k5@gmail.com', icon: Mail, hoverColor: 'hover:border-rose-400 hover:text-white hover:bg-rose-500/20', color: 'text-rose-400' },
 ];
@@ -36,28 +36,28 @@ export function Footer() {
 
     return (
         <footer
-            className="relative z-10 mt-12 overflow-hidden border-t border-sky-400/20 text-white"
+            className="relative z-10 mt-12 overflow-hidden border-t border-emerald-400/20 text-white"
             style={{
-                backgroundColor: '#01040a',
+                backgroundColor: '#010a06',
                 backgroundImage: `
-                    linear-gradient(to right, rgba(1, 4, 10, 0.98) 0%, rgba(1, 4, 10, 0.88) 32%, rgba(1, 6, 18, 0.45) 54%, transparent 72%),
-                    radial-gradient(ellipse 75% 65% at 88% 28%, rgba(0, 180, 255, 0.85) 0%, rgba(2, 132, 199, 0.55) 28%, rgba(3, 75, 160, 0.28) 55%, transparent 75%),
-                    linear-gradient(220deg, rgba(0, 195, 255, 0.5) 0%, rgba(14, 165, 233, 0.25) 28%, transparent 58%),
-                    linear-gradient(115deg, #01040a 0%, #020817 36%, #03183d 60%, #06326e 82%, #08489c 100%)
+                    linear-gradient(to right, rgba(1, 10, 6, 0.98) 0%, rgba(1, 10, 6, 0.88) 32%, rgba(2, 16, 10, 0.45) 54%, transparent 72%),
+                    radial-gradient(ellipse 75% 65% at 88% 28%, rgba(16, 185, 129, 0.8) 0%, rgba(5, 150, 105, 0.55) 28%, rgba(4, 120, 87, 0.28) 55%, transparent 75%),
+                    linear-gradient(220deg, rgba(52, 211, 153, 0.42) 0%, rgba(16, 185, 129, 0.22) 28%, transparent 58%),
+                    linear-gradient(115deg, #010a06 0%, #02140c 36%, #033521 60%, #065f3d 82%, #058a58 100%)
                 `,
             }}
         >
-            {/* Top hairline cyan/sky glow */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+            {/* Top hairline emerald glow */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
 
             {/* Ambient spotlight beam matching hero card */}
             <div
                 className="pointer-events-none absolute -right-10 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full blur-[110px] opacity-75"
-                style={{ background: 'radial-gradient(circle, rgba(0, 185, 255, 0.5) 0%, rgba(14, 165, 233, 0.3) 38%, rgba(37, 99, 235, 0.15) 62%, transparent 75%)' }}
+                style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.5) 0%, rgba(5, 150, 105, 0.3) 38%, rgba(4, 120, 87, 0.15) 62%, transparent 75%)' }}
             />
             <div
                 className="pointer-events-none absolute left-[-6%] top-0 h-[26rem] w-[26rem] rounded-full blur-[110px] opacity-25"
-                style={{ background: 'radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgba(52, 211, 153, 0.35), transparent 70%)' }}
             />
 
             <div className="shell relative py-12 sm:py-16">
@@ -71,7 +71,7 @@ export function Footer() {
                             className="group inline-flex items-center gap-3"
                         >
                             {/* Profile image logo in place of old PR badge */}
-                            <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[14px] bg-slate-900 border border-sky-400/35 shadow-[0_4px_16px_-4px_rgba(0,180,255,0.5)] transition-transform duration-500 group-hover:scale-105">
+                            <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[14px] bg-slate-900 border border-emerald-400/35 shadow-[0_4px_16px_-4px_rgba(16,185,129,0.45)] transition-transform duration-500 group-hover:scale-105">
                                 <img
                                     src="/profile.jpg"
                                     alt="Prabu R"
@@ -81,7 +81,7 @@ export function Footer() {
                                 />
                             </span>
                             <span className="font-display text-xl font-bold tracking-[-0.02em] text-white">
-                                Prabu R<span className="text-sky-400">.</span>
+                                Prabu R<span className="text-emerald-400">.</span>
                             </span>
                         </a>
 
@@ -97,7 +97,7 @@ export function Footer() {
                                     target={social.href.startsWith('http') ? '_blank' : undefined}
                                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                                     aria-label={social.name}
-                                    className={`grid h-11 w-11 place-items-center rounded-btn border border-sky-400/20 bg-slate-900/60 shadow-e1 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 ${social.hoverColor}`}
+                                    className={`grid h-11 w-11 place-items-center rounded-btn border border-emerald-400/20 bg-[#02140c]/70 shadow-e1 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 ${social.hoverColor}`}
                                 >
                                     <social.icon className={`h-[18px] w-[18px] ${social.color}`} />
                                 </a>
@@ -107,7 +107,7 @@ export function Footer() {
 
                     {/* ─── Quick links ─── */}
                     <nav aria-label="Footer">
-                        <p className="font-mono text-xs font-semibold tracking-[0.2em] text-sky-400 uppercase">Navigate</p>
+                        <p className="font-mono text-xs font-semibold tracking-[0.2em] text-emerald-400 uppercase">Navigate</p>
                         <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
                             {quickLinks.map((link) => (
                                 <li key={link.name}>
@@ -126,7 +126,7 @@ export function Footer() {
 
                     {/* ─── Contact ─── */}
                     <div>
-                        <p className="font-mono text-xs font-semibold tracking-[0.2em] text-sky-400 uppercase">Get in touch</p>
+                        <p className="font-mono text-xs font-semibold tracking-[0.2em] text-emerald-400 uppercase">Get in touch</p>
                         <ul className="mt-5 space-y-3 text-sm">
                             <li>
                                 <a href="mailto:prabur2k5@gmail.com" className="group flex items-center gap-2 break-all text-slate-300 transition-colors hover:text-white">
@@ -161,7 +161,7 @@ export function Footer() {
                         <a
                             href="/#contact"
                             onClick={(e) => handleNavClick(e, '/#contact')}
-                            className="mt-6 inline-flex items-center gap-2 rounded-btn border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-[0.8125rem] font-semibold text-white shadow-e1 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-300"
+                            className="mt-6 inline-flex items-center gap-2 rounded-btn border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-[0.8125rem] font-semibold text-white shadow-e1 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-300"
                         >
                             Start a conversation
                         </a>
@@ -169,20 +169,20 @@ export function Footer() {
                 </div>
 
                 {/* ─── Bottom bar ─── */}
-                <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-sky-400/15 pt-7 sm:mt-14 sm:flex-row sm:pt-8">
+                <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-emerald-400/15 pt-7 sm:mt-14 sm:flex-row sm:pt-8">
                     <p className="text-center text-sm text-slate-400 sm:text-left flex flex-wrap gap-x-2 items-center justify-center sm:justify-start">
                         <span>© {new Date().getFullYear()} PRABU. All rights reserved.</span>
                         <span className="hidden sm:inline text-slate-600">•</span>
-                        <a href="/copyrights" className="hover:text-sky-400 transition-colors underline decoration-slate-700 hover:decoration-sky-400">Copyrights Policy</a>
+                        <a href="/copyrights" className="hover:text-emerald-400 transition-colors underline decoration-slate-700 hover:decoration-emerald-400">Copyrights Policy</a>
                     </p>
 
                     <button
                         type="button"
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="group inline-flex items-center gap-2 rounded-pill border border-sky-400/25 bg-slate-900/60 px-4 py-2 text-[0.8125rem] font-medium text-slate-300 shadow-e1 transition-all duration-300 hover:border-sky-400 hover:text-white hover:bg-sky-500/15"
+                        className="group inline-flex items-center gap-2 rounded-pill border border-emerald-400/25 bg-[#02140c]/70 px-4 py-2 text-[0.8125rem] font-medium text-slate-300 shadow-e1 transition-all duration-300 hover:border-emerald-400 hover:text-white hover:bg-emerald-500/15"
                     >
                         Back to top
-                        <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 text-sky-400" />
+                        <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 text-emerald-400" />
                     </button>
                 </div>
             </div>

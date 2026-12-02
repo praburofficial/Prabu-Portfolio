@@ -184,7 +184,7 @@ export function Contact() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="GitHub profile"
-                                    className="grid h-13 w-13 place-items-center rounded-btn border border-border bg-white text-muted shadow-e1 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:text-primary sm:h-14 sm:w-14"
+                                    className="grid h-13 w-13 place-items-center rounded-btn border border-[#24292e]/20 bg-white text-[#24292e] shadow-e1 transition-all duration-300 hover:-translate-y-1 hover:border-[#24292e] hover:bg-[#24292e] hover:text-white hover:shadow-lg hover:shadow-[#24292e]/25 sm:h-14 sm:w-14"
                                 >
                                     <Github className="h-5 w-5" />
                                 </a>
@@ -193,7 +193,7 @@ export function Contact() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="LinkedIn profile"
-                                    className="grid h-13 w-13 place-items-center rounded-btn border border-border bg-white text-muted shadow-e1 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:text-secondary sm:h-14 sm:w-14"
+                                    className="grid h-13 w-13 place-items-center rounded-btn border border-[#0A66C2]/25 bg-white text-[#0A66C2] shadow-e1 transition-all duration-300 hover:-translate-y-1 hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:shadow-lg hover:shadow-[#0A66C2]/30 sm:h-14 sm:w-14"
                                 >
                                     <Linkedin className="h-5 w-5" />
                                 </a>
