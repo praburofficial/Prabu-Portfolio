@@ -55,16 +55,17 @@ const stackSkillLevels: Record<string, number> = {
     'PostgreSQL': 75,
 };
 
-/* ── 3D Dice roll entrance for Full Stack Development cards ── */
+/* ── 3D Dice roll entrance for Technical Expertise cards ── */
 const diceCardVariants: Variants = {
     hidden: (i: number) => ({
         opacity: 0,
-        scale: 0.45,
-        rotateX: -75,
-        rotateY: i % 2 === 0 ? 55 : -55,
-        rotateZ: i % 2 === 0 ? -25 : 25,
-        y: 90,
-        z: -250,
+        scale: 0.42,
+        rotateX: i % 2 === 0 ? -360 : 360,
+        rotateY: i < 2 ? -270 : 270,
+        rotateZ: i % 2 === 0 ? -180 : 180,
+        x: i < 2 ? -140 : 140,
+        y: -110,
+        z: -320,
     }),
     visible: (i: number) => ({
         opacity: 1,
@@ -72,37 +73,42 @@ const diceCardVariants: Variants = {
         rotateX: 0,
         rotateY: 0,
         rotateZ: 0,
+        x: 0,
         y: 0,
         z: 0,
         transition: {
             type: 'spring' as const,
-            stiffness: 95,
-            damping: 14,
-            mass: 0.9,
-            delay: i * 0.16,
+            stiffness: 75,
+            damping: 12,
+            mass: 1.05,
+            delay: i * 0.14,
         },
     }),
 };
 
-/* ── 3D Popup entrance from deep background into front position for Toolkit cards ── */
+/* ── 3D World / Globe rotation entrance for Toolkit cards ── */
 const toolkitPopupVariants: Variants = {
-    hidden: {
+    hidden: (i: number) => ({
         opacity: 0,
-        scale: 0.16,
-        z: -420,
-        y: 50,
-    },
+        scale: 0.55,
+        rotateY: i % 2 === 0 ? -360 : 360,
+        rotateX: 18,
+        rotateZ: i % 2 === 0 ? -14 : 14,
+        z: -260,
+        y: 45,
+    }),
     visible: (i: number) => ({
         opacity: 1,
         scale: 1,
+        rotateY: 0,
+        rotateX: 0,
+        rotateZ: 0,
         z: 0,
         y: 0,
         transition: {
-            type: 'spring' as const,
-            stiffness: 220,
-            damping: 17,
-            mass: 0.75,
-            delay: (i % 4) * 0.09,
+            duration: 1.15,
+            ease: [0.16, 1, 0.3, 1],
+            delay: (i % 4) * 0.12,
         },
     }),
 };
@@ -734,7 +740,7 @@ export function Skills() {
                         <span className="h-px flex-1 bg-gradient-to-r from-border-strong to-transparent" />
                     </motion.div>
 
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [perspective:1200px]">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [perspective:1400px]">
                         {toolkit.map((group, i) => {
                             const t = toneStyle(group.tint);
                             return (

@@ -26,13 +26,233 @@ const stats: StatItem[] = [
     { value: 99, suffix: '+', label: 'Certificates' },
 ];
 
+interface ShardConfig {
+    id: string;
+    clipPath: string;
+    startX: number;
+    startY: number;
+    startRotateX: number;
+    startRotateY: number;
+    startRotateZ: number;
+    startScale: number;
+    bgPosition: string;
+}
+
+// 14 irregular, unaligned polygon shards tiling the full card with jagged diagonal cracks
+const HERO_SHARDS: ShardConfig[] = [
+    {
+        id: 'shard-1',
+        clipPath: 'polygon(0% 0%, 24% 0%, 19% 29%, 0% 38%)',
+        startX: -290,
+        startY: -220,
+        startRotateX: 42,
+        startRotateY: -46,
+        startRotateZ: -24,
+        startScale: 0.68,
+        bgPosition: '10% 15%',
+    },
+    {
+        id: 'shard-2',
+        clipPath: 'polygon(24% 0%, 53% 0%, 39% 42%, 19% 29%)',
+        startX: -95,
+        startY: -270,
+        startRotateX: 52,
+        startRotateY: -18,
+        startRotateZ: 14,
+        startScale: 0.64,
+        bgPosition: '35% 15%',
+    },
+    {
+        id: 'shard-3',
+        clipPath: 'polygon(53% 0%, 78% 0%, 62% 27%, 39% 42%)',
+        startX: 110,
+        startY: -260,
+        startRotateX: 46,
+        startRotateY: 22,
+        startRotateZ: -16,
+        startScale: 0.66,
+        bgPosition: '62% 15%',
+    },
+    {
+        id: 'shard-4',
+        clipPath: 'polygon(78% 0%, 100% 0%, 100% 33%, 81% 44%, 62% 27%)',
+        startX: 300,
+        startY: -210,
+        startRotateX: 36,
+        startRotateY: 48,
+        startRotateZ: 22,
+        startScale: 0.7,
+        bgPosition: '88% 20%',
+    },
+    {
+        id: 'shard-5',
+        clipPath: 'polygon(0% 38%, 19% 29%, 23% 63%, 0% 71%)',
+        startX: -310,
+        startY: 20,
+        startRotateX: -20,
+        startRotateY: -50,
+        startRotateZ: 18,
+        startScale: 0.65,
+        bgPosition: '10% 50%',
+    },
+    {
+        id: 'shard-6',
+        clipPath: 'polygon(19% 29%, 39% 42%, 46% 74%, 23% 63%)',
+        startX: -140,
+        startY: -60,
+        startRotateX: 34,
+        startRotateY: -30,
+        startRotateZ: -20,
+        startScale: 0.62,
+        bgPosition: '32% 52%',
+    },
+    {
+        id: 'shard-7',
+        clipPath: 'polygon(39% 42%, 62% 27%, 68% 58%, 46% 74%)',
+        startX: 40,
+        startY: -90,
+        startRotateX: -40,
+        startRotateY: 26,
+        startRotateZ: 26,
+        startScale: 0.6,
+        bgPosition: '54% 50%',
+    },
+    {
+        id: 'shard-8',
+        clipPath: 'polygon(62% 27%, 81% 44%, 68% 58%)',
+        startX: 165,
+        startY: -35,
+        startRotateX: 48,
+        startRotateY: 36,
+        startRotateZ: -28,
+        startScale: 0.58,
+        bgPosition: '70% 44%',
+    },
+    {
+        id: 'shard-9',
+        clipPath: 'polygon(81% 44%, 100% 33%, 100% 64%, 87% 69%, 68% 58%)',
+        startX: 310,
+        startY: 35,
+        startRotateX: -24,
+        startRotateY: 50,
+        startRotateZ: -18,
+        startScale: 0.68,
+        bgPosition: '90% 52%',
+    },
+    {
+        id: 'shard-10',
+        clipPath: 'polygon(0% 71%, 23% 63%, 28% 100%, 0% 100%)',
+        startX: -280,
+        startY: 230,
+        startRotateX: -40,
+        startRotateY: -44,
+        startRotateZ: 20,
+        startScale: 0.7,
+        bgPosition: '14% 85%',
+    },
+    {
+        id: 'shard-11',
+        clipPath: 'polygon(23% 63%, 46% 74%, 51% 100%, 28% 100%)',
+        startX: -90,
+        startY: 270,
+        startRotateX: -50,
+        startRotateY: -16,
+        startRotateZ: -14,
+        startScale: 0.65,
+        bgPosition: '36% 85%',
+    },
+    {
+        id: 'shard-12',
+        clipPath: 'polygon(46% 74%, 68% 58%, 51% 100%)',
+        startX: 35,
+        startY: 250,
+        startRotateX: -46,
+        startRotateY: 18,
+        startRotateZ: 22,
+        startScale: 0.6,
+        bgPosition: '55% 80%',
+    },
+    {
+        id: 'shard-13',
+        clipPath: 'polygon(68% 58%, 87% 69%, 76% 100%, 51% 100%)',
+        startX: 150,
+        startY: 265,
+        startRotateX: -44,
+        startRotateY: 30,
+        startRotateZ: -16,
+        startScale: 0.66,
+        bgPosition: '72% 84%',
+    },
+    {
+        id: 'shard-14',
+        clipPath: 'polygon(87% 69%, 100% 64%, 100% 100%, 76% 100%)',
+        startX: 295,
+        startY: 225,
+        startRotateX: -38,
+        startRotateY: 44,
+        startRotateZ: -24,
+        startScale: 0.72,
+        bgPosition: '90% 88%',
+    },
+];
+
+function BreakingCardShard({
+    shard,
+    index,
+}: {
+    shard: ShardConfig;
+    index: number;
+}) {
+    return (
+        <motion.div
+            initial={{
+                opacity: 0,
+                x: shard.startX,
+                y: shard.startY,
+                rotateX: shard.startRotateX,
+                rotateY: shard.startRotateY,
+                rotateZ: shard.startRotateZ,
+                scale: shard.startScale,
+            }}
+            animate={{
+                opacity: [0, 1, 1, 0],
+                x: 0,
+                y: 0,
+                rotateX: 0,
+                rotateY: 0,
+                rotateZ: 0,
+                scale: [shard.startScale, 0.985, 0.985, 1],
+            }}
+            transition={{
+                duration: 2.15,
+                delay: 0.1 + index * 0.045,
+                times: [0, 0.2, 0.78, 1],
+                ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{
+                clipPath: shard.clipPath,
+                transformStyle: 'preserve-3d',
+                backgroundColor: '#010a06',
+                backgroundImage: `
+                    radial-gradient(ellipse 140% 120% at ${shard.bgPosition}, rgba(16, 185, 129, 0.52) 0%, rgba(5, 150, 105, 0.26) 45%, transparent 80%),
+                    linear-gradient(125deg, #010a06 0%, #021a10 48%, #04462c 100%)
+                `,
+            }}
+            className="pointer-events-none absolute inset-0"
+        >
+            {/* Glowing emerald fracture bevel on each shard */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-300/20 via-transparent to-emerald-500/15" />
+        </motion.div>
+    );
+}
+
 export function Hero() {
     const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
     return (
         <section
             id="home"
-            className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-3 pt-20 pb-8 sm:px-5 sm:pt-24 sm:pb-12 lg:px-7"
+            className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-3 pt-20 pb-8 sm:px-5 sm:pt-24 sm:pb-12 lg:px-7 [perspective:1600px]"
         >
             {/* Ambient background glow behind hero */}
             <div className="pointer-events-none absolute inset-0 -z-10">
@@ -43,14 +263,29 @@ export function Hero() {
             </div>
 
             {/* Screen-matched container */}
-            <div className="w-full max-w-[1720px]">
-                {/* ══════════ Main Hero Card with Exact Cross Gradient ══════════ */}
+            <div className="relative w-full max-w-[1720px] [transform-style:preserve-3d]">
+                {/* ══════════ 3D Breaking / Assembling Shards Layer (on enter / refresh) ══════════ */}
+                <div
+                    aria-hidden="true"
+                    style={{ transformStyle: 'preserve-3d' }}
+                    className="pointer-events-none absolute inset-0 z-20"
+                >
+                    {HERO_SHARDS.map((shard, index) => (
+                        <BreakingCardShard
+                            key={shard.id}
+                            shard={shard}
+                            index={index}
+                        />
+                    ))}
+                </div>
+
+                {/* ══════════ Main Unified Hero Card ══════════ */}
                 <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative flex min-h-[calc(100svh-4.5rem)] lg:min-h-[92vh] lg:max-h-[940px] xl:min-h-[95vh] xl:max-h-[1000px] flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-400/20 shadow-[0_25px_80px_-20px_rgba(16,185,129,0.35)] sm:rounded-[36px] lg:rounded-[44px]"
+                    initial={{ opacity: 0, scale: 0.96, rotateX: 5 }}
+                    animate={{ opacity: 1, scale: 1, rotateX: 0 }}
+                    transition={{ duration: 0.8, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
                     style={{
+                        transformStyle: 'preserve-3d',
                         backgroundColor: '#010a06',
                         backgroundImage: `
                             linear-gradient(to right, rgba(1, 10, 6, 0.98) 0%, rgba(1, 10, 6, 0.88) 32%, rgba(2, 16, 10, 0.45) 54%, transparent 72%),
@@ -59,6 +294,7 @@ export function Hero() {
                             linear-gradient(115deg, #010a06 0%, #02140c 36%, #033521 60%, #065f3d 82%, #058a58 100%)
                         `,
                     }}
+                    className="relative z-30 flex min-h-[calc(100svh-4.5rem)] lg:min-h-[92vh] lg:max-h-[940px] xl:min-h-[95vh] xl:max-h-[1000px] flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-400/20 shadow-[0_25px_80px_-20px_rgba(16,185,129,0.35)] sm:rounded-[36px] lg:rounded-[44px]"
                 >
                     {/* Ambient spotlight beam directly behind person */}
                     <div
@@ -198,10 +434,9 @@ export function Hero() {
                                                     <CountUp
                                                         end={s.value}
                                                         duration={2}
+                                                        delay={1.65}
                                                         decimals={s.decimals ?? (Number.isInteger(s.value) ? 0 : 1)}
                                                         suffix={s.suffix}
-                                                        enableScrollSpy
-                                                        scrollSpyOnce
                                                     />
                                                 </dd>
                                                 <p className="mt-1 text-[0.625rem] font-medium uppercase tracking-wider text-slate-300 sm:text-xs">
@@ -241,8 +476,8 @@ export function Hero() {
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-                className="absolute inset-x-0 bottom-1 z-20 hidden justify-center sm:flex"
+                transition={{ delay: 2.3, duration: 0.6 }}
+                className="absolute inset-x-0 bottom-1 z-30 hidden justify-center sm:flex"
             >
                 <a
                     href="#about"
